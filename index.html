@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>WhatsApp UI</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="h-screen bg-gray-100 flex">
+
+<!-- COMMON PROFILE IMAGE -->
+<script>
+  const avatar =
+    "data:image/svg+xml;utf8,\
+    <svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'>\
+      <circle cx='50' cy='50' r='50' fill='%23e5e7eb'/>\
+      <circle cx='50' cy='38' r='18' fill='%239ca3af'/>\
+      <path d='M20 90c5-20 55-20 60 0' fill='%239ca3af'/>\
+    </svg>";
+</script>
+
+<!-- Sidebar -->
+<aside class="w-80 bg-white border-r flex flex-col">
+
+  <!-- Header -->
+  <div class="flex items-center justify-between px-4 py-3 border-b">
+    <h2 class="text-lg font-semibold">WhatsApp</h2>
+    <div class="flex gap-3 text-gray-500">
+      <span>🔍</span>
+      <span>⋮</span>
+    </div>
+  </div>
+
+  <!-- Search -->
+  <div class="p-3 border-b">
+    <input
+      type="text"
+      placeholder="Search or start new chat"
+      class="w-full px-3 py-2 text-sm rounded-full bg-gray-100 focus:outline-none"
+    />
+  </div>
+
+  <!-- Chat List -->
+  <div class="flex-1 overflow-y-auto">
+
+    <!-- Chat Item -->
+    <div class="flex items-center justify-between px-4 py-3 bg-gray-50 cursor-pointer">
+      <div class="flex items-center gap-3">
+        <img class="w-10 h-10 rounded-full" id="img1"/>
+        <div>
+          <p class="font-semibold text-sm">Mom</p>
+          <p class="text-xs text-gray-500 truncate">Don't forget to eat lunch!</p>
+        </div>
+      </div>
+      <div class="text-right">
+        <span class="text-xs text-gray-400">12:45</span>
+        <span class="block w-5 h-5 bg-green-500 text-white text-xs rounded-full flex items-center justify-center mt-1">2</span>
+      </div>
+    </div>
+
+    <!-- Reusable Chat Items -->
+    <template id="chat">
+      <div class="flex items-center justify-between px-4 py-3 hover:bg-gray-50 cursor-pointer">
+        <div class="flex items-center gap-3">
+          <img class="w-10 h-10 rounded-full"/>
+          <div>
+            <p class="font-semibold text-sm"></p>
+            <p class="text-xs text-gray-500 truncate"></p>
+          </div>
+        </div>
+        <span class="text-xs text-gray-400"></span>
+      </div>
+    </template>
+
+    <div id="chatList"></div>
+  </div>
+</aside>
+
+<!-- Chat Section -->
+<main class="flex-1 flex flex-col">
+
+  <!-- Header -->
+  <div class="px-5 py-3 bg-white border-b flex items-center gap-3">
+    <img class="w-10 h-10 rounded-full" id="headerImg"/>
+    <div>
+      <p class="font-semibold text-sm">Mom</p>
+      <p class="text-xs text-green-500">online</p>
+    </div>
+  </div>
+
+  <!-- Messages -->
+  <div class="flex-1 overflow-y-auto px-6 py-4 space-y-4 bg-gray-50">
+
+    <div class="text-center text-xs text-gray-400">Today</div>
+
+    <div class="flex">
+      <div class="bg-white px-4 py-2 rounded-lg max-w-xs text-sm">
+        Good morning 😊
+      </div>
+    </div>
+
+    <div class="flex">
+      <div class="bg-white px-4 py-2 rounded-lg max-w-xs text-sm">
+        Don't forget to eat lunch!
+      </div>
+    </div>
+
+    <div class="flex justify-end">
+      <div class="bg-green-500 text-white px-4 py-2 rounded-lg max-w-xs text-sm">
+        Sure mom ❤️
+      </div>
+    </div>
+
+    <div class="flex justify-end">
+      <div class="bg-green-500 text-white px-4 py-2 rounded-lg max-w-xs text-sm">
+        I’ll call you after class
+      </div>
+    </div>
+
+    <div class="flex">
+      <div class="bg-white px-4 py-2 rounded-lg max-w-xs text-sm">
+        Okay 👍 Take care
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Input -->
+  <div class="bg-white border-t px-4 py-3 flex items-center gap-3">
+    <span class="text-xl cursor-pointer">😊</span>
+    <input
+      type="text"
+      placeholder="Type a message"
+      class="flex-1 px-4 py-2 text-sm rounded-full bg-gray-100 focus:outline-none"
+    />
+    <span class="text-xl cursor-pointer">📎</span>
+    <span class="text-xl cursor-pointer">🎤</span>
+  </div>
+
+</main>
+
+<script>
+  // Apply avatar everywhere
+  document.querySelectorAll("img").forEach(img => img.src = avatar);
+
+  // Generate chat list
+  const chats = [
+    ["Das", "Sent a photo", "11:30"],
+    ["Sis", "😂😂😂", "10:15"],
+    ["Good Gurl", "Let's meet today?", "Yesterday"],
+    ["Sophia", "Seen your message", "Mon"],
+    ["College Group", "Assignment deadline extended", "Sun"],
+    ["Project Team", "Push the final commit", "Sat"]
+  ];
+
+  const chatList = document.getElementById("chatList");
+  const template = document.getElementById("chat");
+
+  chats.forEach(([name, msg, time]) => {
+    const node = template.content.cloneNode(true);
+    node.querySelector("img").src = avatar;
+    node.querySelectorAll("p")[0].textContent = name;
+    node.querySelectorAll("p")[1].textContent = msg;
+    node.querySelector("span").textContent = time;
+    chatList.appendChild(node);
+  });
+</script>
+
+</body>
+</html>
